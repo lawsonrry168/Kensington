@@ -1,0 +1,253 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #0e1a24;
+  --ink-soft: #1c2b36;
+  --brass: #a68a4b;
+  --brass-dim: #7a6640;
+  --paper: #f7f5f0;
+  --paper-elev: #ffffff;
+  --rule: #d4cfc5;
+  --muted: #5c6670;
+  --background: var(--paper);
+  --foreground: var(--ink);
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-brass: var(--brass);
+  --color-brass-dim: var(--brass-dim);
+  --color-paper: var(--paper);
+  --color-paper-elev: var(--paper-elev);
+  --color-rule: var(--rule);
+  --color-muted: var(--muted);
+  --font-display: var(--font-cormorant), "Noto Serif TC", serif;
+  --font-sans: var(--font-source), "Noto Sans TC", sans-serif;
+  --font-serif-tc: var(--font-noto-serif), "Noto Serif TC", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle paper grain — editorial, not flat AI fill */
+body::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: color-mix(in srgb, var(--brass) 35%, transparent);
+  color: var(--ink);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif-tc {
+  font-family: var(--font-serif-tc);
+}
+
+.container-site {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .container-site {
+    padding-inline: 2rem;
+  }
+}
+
+.container-wide {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .container-wide {
+    padding-inline: 2rem;
+  }
+}
+
+.hairline {
+  border-color: var(--rule);
+}
+
+.prose-chambers h2,
+.prose-chambers h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--ink);
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.prose-chambers p {
+  margin-bottom: 1rem;
+  line-height: 1.7;
+  color: color-mix(in srgb, var(--ink) 88%, transparent);
+}
+
+.prose-chambers a {
+  color: var(--brass-dim);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose-chambers ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+/* —— Motion —— */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-drift {
+  from {
+    transform: scale(1.06) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1) translate3d(0, -1.5%, 0);
+  }
+}
+
+@keyframes rule-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-up-delay {
+  animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+.animate-fade-in {
+  animation: fade-in 1.1s ease-out both;
+}
+
+.hero-atmosphere {
+  animation: hero-drift 18s ease-out both;
+}
+
+.rule-grow {
+  transform-origin: left;
+  animation: rule-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-up-delay,
+  .animate-fade-up-delay-2,
+  .animate-fade-in,
+  .hero-atmosphere,
+  .rule-grow {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Hero: explicit colours so text never disappears if utilities fail */
+.hero-brand {
+  background-color: #0e1a24;
+  color: #f7f5f0;
+}
+
+.hero-brand h1 {
+  color: #f7f5f0;
+}
+
+/* Case row brass bar */
+.case-row {
+  position: relative;
+}
+
+.case-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  background: var(--brass);
+  transition: width 0.28s ease;
+}
+
+.case-row:hover::before {
+  width: 2px;
+}
+
+/* Section label — restrained, not AI tracking spam */
+.section-kicker {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--brass-dim);
+  font-weight: 500;
+}
+
+.display-year {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  line-height: 1;
+  color: color-mix(in srgb, var(--ink) 12%, transparent);
+}
