@@ -3,7 +3,7 @@
 Barristers’ chambers website for 勤盛 Kensington Chambers.
 
 - **GitHub:** https://github.com/lawsonrry168/Kensington
-- **Production:** https://kensington-eta.vercel.app
+- **Production:** https://kensington-aiden-s-projects8.vercel.app
 
 ## Design docs
 
@@ -22,9 +22,9 @@ npm run dev
 
 ## Deploy
 
-Vercel project: `honestabeauty/kensington`  
-CLI deploy: `npx vercel --prod`  
-To enable auto-deploy on `git push`, connect the GitHub repo in [Vercel → kensington → Settings → Git](https://vercel.com/honestabeauty/kensington/settings/git) (authorize the Vercel GitHub App for `lawsonrry168/Kensington`).
+Vercel project: `aiden-s-projects8/kensington` (account `lawsonrry168-1749`)  
+GitHub auto-deploy is connected — `git push` to `main` triggers production.  
+CLI deploy: `npx vercel --prod --scope aiden-s-projects8`
 
 ## Content
 
